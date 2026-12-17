@@ -1,0 +1,97 @@
+﻿@page "/"
+
+<PageTitle>Power Panel</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small"
+              Class="d-flex align-center justify-center px-4"
+              Style="min-height: 85vh;">
+
+    <MudPaper Elevation="4"
+              Outlined="true"
+              Class="pa-6 power-panel"
+              Style="width: 100%; max-width: 380px;">
+
+        <MudStack Spacing="4" AlignItems="AlignItems.Center">
+
+            <MudText Typo="Typo.h5" Align="Align.Center">
+                Power Panel
+            </MudText>
+
+            <MudDivider Class="w-100" />
+
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Error"
+                       Size="Size.Large"
+                       FullWidth="true"
+                       OnClick="@OnPowerOff"
+                       Disabled="@_isBusy"
+                       Class="py-4">
+
+                <MudStack Spacing="1" AlignItems="AlignItems.Center">
+                    @if (_isBusy && !_isRebooting)
+                    {
+                        <MudProgressCircular Indeterminate="true" Size="Size.Large" />
+                        <MudText Typo="Typo.button">Shutting down...</MudText>
+                    }
+                    else
+                    {
+                        <MudIcon Icon="@Icons.Material.Filled.PowerSettingsNew"
+                                 Size="Size.Large" />
+                        <MudText Typo="Typo.button">Power off</MudText>
+                    }
+                </MudStack>
+            </MudButton>
+
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Info"
+                       Size="Size.Large"
+                       FullWidth="true"
+                       OnClick="@OnRestart"
+                       Disabled="@_isBusy"
+                       Class="py-4">
+
+                <MudStack Spacing="1" AlignItems="AlignItems.Center">
+                    @if (_isBusy && _isRebooting)
+                    {
+                        <MudProgressCircular Indeterminate="true" Size="Size.Large" />
+                        <MudText Typo="Typo.button">Restarting...</MudText>
+                    }
+                    else
+                    {
+                        <MudIcon Icon="@Icons.Material.Filled.RestartAlt"
+                                 Size="Size.Large" />
+                        <MudText Typo="Typo.button">Reboot</MudText>
+                    }
+                </MudStack>
+            </MudButton>
+
+        </MudStack>
+        
+        <MudDivider Class="w-100 my-2" />
+
+        <form method="post" action="/auth/logout" class="w-100">
+            <MudButton ButtonType="ButtonType.Submit"
+                       Variant="Variant.Outlined"
+                       Color="Color.Secondary"
+                       Size="Size.Large"
+                       FullWidth="true"
+                       Disabled="_isBusy"
+                       Class="py-3">
+
+                <MudStack Row="true"
+                          Spacing="2"
+                          AlignItems="AlignItems.Center">
+
+                    <MudIcon Icon="@Icons.Material.Filled.Logout"
+                             Size="Size.Medium" />
+
+                    <MudText Typo="Typo.button">
+                        Sign out
+                    </MudText>
+
+                </MudStack>
+            </MudButton>
+        </form>
+        
+    </MudPaper>
+</MudContainer>

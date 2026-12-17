@@ -1,0 +1,36 @@
+﻿@inherits LayoutComponentBase
+
+<MudThemeProvider />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout>
+    <MudMainContent Class="pa-0 h-100">
+        @Body
+    </MudMainContent>
+</MudLayout>
+
+<MudPaper id="blazor-error-ui"
+          Class="blazor-error-ui"
+          dataNosnippet="true">
+
+    <MudIcon Icon="@Icons.Material.Filled.ErrorOutline"
+             Color="Color.Inherit"/>
+
+    An unhandled error has occurred.
+
+    <MudIcon Icon="@Icons.Material.Filled.ChevronRight"
+             Color="Color.Inherit"/>
+    <MudLink Href="."
+             Class="reload"
+             Color="Color.Inherit">
+        Reload
+    </MudLink>
+
+    <MudText Class="dismiss"
+             Typo="Typo.body1"
+             Style="cursor:pointer;">
+        <MudIcon Icon="@Icons.Material.Filled.Close"/>
+    </MudText>
+</MudPaper>

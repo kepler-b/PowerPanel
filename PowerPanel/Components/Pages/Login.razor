@@ -1,0 +1,68 @@
+@page "/login"
+@attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+@inject NavigationManager Navigation
+
+<PageTitle>PowerPanel — SignIn</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraSmall"
+              Class="d-flex align-center justify-center"
+              Style="min-height: 100vh;">
+
+    <MudPaper Elevation="4"
+              Class="pa-6 login-panel"
+              Style="width: 100%;">
+
+        <MudStack Spacing="4" AlignItems="AlignItems.Center">
+
+            <MudText Typo="Typo.h5">
+                Power Panel
+            </MudText>
+
+        </MudStack>
+
+        @if (Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(
+            new Uri(Navigation.Uri).Query).ContainsKey("error"))
+        {
+            <MudAlert Severity="Severity.Error" Class="mt-4">
+                Incorrect login or password.
+            </MudAlert>
+        }
+
+        <form method="post" action="/auth/login">
+
+            <MudStack Spacing="3" Class="mt-6">
+
+                <MudTextField T="string"
+                              Label="Login"
+                              ShrinkLabel="true"
+                              Variant="Variant.Outlined"
+                              Margin="Margin.Dense"
+                              Name="login"
+                              Required="true"
+                              RequiredError="Type login" />
+
+                <MudTextField T="string"
+                              Label="Password"
+                              ShrinkLabel="true"
+                              Variant="Variant.Outlined"
+                              Margin="Margin.Dense"
+                              InputType="InputType.Password"
+                              Name="password"
+                              Required="true"
+                              RequiredError="Type password" />
+
+                <MudButton ButtonType="ButtonType.Submit"
+                           Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           FullWidth="true"
+                           Size="Size.Large">
+                    Sign In
+                </MudButton>
+
+            </MudStack>
+
+        </form>
+
+    </MudPaper>
+
+</MudContainer>

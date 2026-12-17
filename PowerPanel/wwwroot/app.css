@@ -1,0 +1,33 @@
+html, body, #app {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+@media (max-width: 600px) {
+    .power-panel {
+        max-width: 340px !important;
+    }
+
+    .power-panel .mud-button-root {
+        min-height: 48px;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+
+    .power-panel .mud-button-root .mud-icon-root {
+        font-size: 22px;
+    }
+
+    .login-panel {
+        max-width: 340px !important;
+    }
+
+    .login-panel .mud-input-control {
+        margin-top: 4px;
+    }
+
+    .login-panel .mud-button-root {
+        min-height: 44px;
+    }
+}
