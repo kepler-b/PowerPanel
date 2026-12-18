@@ -63,14 +63,33 @@ The application is published as a self-contained deployment, so installing the .
 - **AlmaLinux 9.9** — ARM64 (aarch64).
 - **Raspberry Pi 4** — tested with AlmaLinux 9.9 (ARM64).
 
+
 ## Installation
 
-The repository includes scripts for installing and removing PowerPanel:
+PowerPanel includes installation and removal scripts that can be executed directly from GitHub.
 
 | Script | Description |
 |---|---|
-| [`install.sh`](./PowerPanel/Scripts/install.sh) | Installs the application and configures the system user, permissions, systemd service, and required commands. |
-| [`delete.sh`](./PowerPanel/Scripts/delete.sh) | Removes the application, systemd service, system user, and associated configuration. |
+| [`Install.sh`](./PowerPanel/Scripts/Installer/Dist/Install.sh) | Installs PowerPanel and configures the system user, permissions, systemd service, and required commands. |
+| [`Uninstall.sh`](./PowerPanel/Scripts/Uninstaller/Dist/Uninstall.sh) | Removes PowerPanel, its systemd service, system user, and associated configuration. |
+
+### Install
+
+To install PowerPanel, run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kepler-b/PowerPanel/refs/heads/main/PowerPanel/Scripts/Installer/Dist/Install.sh | bash
+```
+
+### Uninstall
+
+To remove PowerPanel, run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kepler-b/PowerPanel/refs/heads/main/PowerPanel/Scripts/Uninstaller/Dist/Uninstall.sh | bash
+```
+
+Both commands download and execute the scripts directly from the `main` branch.
 
 ## Usage
 
