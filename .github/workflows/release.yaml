@@ -1,6 +1,7 @@
+---
 name: PowerPanel CI/CD
 
-on:
+'on':
   push:
     branches:
       - main
@@ -16,6 +17,7 @@ permissions:
 jobs:
   build:
     name: Build ${{ matrix.arch }}
+    needs: scripts
     runs-on: ubuntu-latest
 
     strategy:
@@ -49,8 +51,10 @@ jobs:
         run: |
           mkdir -p dist
 
-          tar -czf "dist/PowerPanel_linux_${{ matrix.arch }}_${GITHUB_REF_NAME}.tar.gz" \
-            -C "$RUNNER_TEMP/publish" .
+          name="PowerPanel_linux_${{ matrix.arch }}_${GITHUB_REF_NAME}.tar.gz"
+          archive="dist/${name}"
+
+          tar -czf "$archive" -C "$RUNNER_TEMP/publish" .
 
       - name: Upload build artifact
         if: startsWith(github.ref, 'refs/tags/v')
@@ -63,7 +67,9 @@ jobs:
   release:
     name: Publish GitHub Release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs:
+      - scripts
+      - build
     runs-on: ubuntu-latest
 
     steps:
@@ -74,15 +80,92 @@ jobs:
           pattern: linux-*
           merge-multiple: true
 
+      - name: Download installation scripts
+        uses: actions/download-artifact@v4
+        with:
+          name: installation-scripts
+          path: dist/scripts
+
       - name: Generate checksums
         run: |
           cd dist
-          sha256sum *.tar.gz > SHA256SUMS
+
+          files=(
+            *.tar.gz
+            scripts/Install.sh
+            scripts/Uninstall.sh
+          )
+
+          sha256sum "${files[@]}" > SHA256SUMS
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
             dist/*.tar.gz
+            dist/scripts/Install.sh
+            dist/scripts/Uninstall.sh
             dist/SHA256SUMS
           generate_release_notes: true
+
+  scripts:
+    name: Build installation scripts
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Installer
+        run: |
+          bash ./PowerPanel/Scripts/Installer/Builder.sh
+          bash -n ./PowerPanel/Scripts/Installer/Dist/Install.sh
+
+      - name: Build Uninstaller
+        run: |
+          bash ./PowerPanel/Scripts/Uninstaller/Builder.sh
+          bash -n ./PowerPanel/Scripts/Uninstaller/Dist/Uninstall.sh
+
+      - name: Commit updated Dist
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          email="41898282+github-actions[bot]@users.noreply.github.com"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "${email}"
+
+          git add PowerPanel/Scripts/Installer/Dist/Install.sh
+          git add PowerPanel/Scripts/Uninstaller/Dist/Uninstall.sh
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update generated installation scripts"
+            git push
+          fi
+
+      - name: Prepare installation scripts
+        run: |
+          mkdir -p "$RUNNER_TEMP/installation-scripts"
+
+          cp PowerPanel/Scripts/Installer/Dist/Install.sh \
+            "$RUNNER_TEMP/installation-scripts/"
+
+          cp PowerPanel/Scripts/Uninstaller/Dist/Uninstall.sh \
+            "$RUNNER_TEMP/installation-scripts/"
+
+      - name: Upload installation scripts
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: installation-scripts
+          path: ${{ runner.temp }}/installation-scripts/*.sh
+          if-no-files-found: error
+
+      - name: Upload installation scripts
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: installation-scripts
+          path: |
+            PowerPanel/Scripts/Installer/Dist/Install.sh
+            PowerPanel/Scripts/Uninstaller/Dist/Uninstall.sh
+          if-no-files-found: error

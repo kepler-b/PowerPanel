@@ -40,4 +40,9 @@
       <_ContentIncludedByDefault Remove="publish\linux-arm64\PowerPanel.staticwebassets.endpoints.json" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Scripts\Installer\Dist\" />
+      <Folder Include="Scripts\Uninstaller\Dist\" />
+    </ItemGroup>
+
 </Project>
