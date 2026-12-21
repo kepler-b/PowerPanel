@@ -46,6 +46,29 @@ jobs:
             --self-contained true \
             --output "$RUNNER_TEMP/publish"
 
+      - name: Build RPM
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          docker run --rm \
+            -e GITHUB_REF_NAME \
+            -v "$GITHUB_WORKSPACE":/workspace \
+            -v "$RUNNER_TEMP/publish":/publish:ro \
+            almalinux:9 \
+            bash -lc '
+              dnf install -y rpm-build &&
+              PUBLISH_DIR=/publish \
+                bash /workspace/PowerPanel/Packaging/RPM/Build.sh \
+                "${{ matrix.arch }}" "${GITHUB_REF_NAME#v}"
+            '
+
+      - name: Upload RPM artifact
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: rpm-${{ matrix.arch }}
+          path: PowerPanel/Packaging/rpm/*.rpm
+          if-no-files-found: error
+
       - name: Create archive
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
@@ -80,6 +103,13 @@ jobs:
           pattern: linux-*
           merge-multiple: true
 
+      - name: Download RPM artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist/rpm
+          pattern: rpm-*
+          merge-multiple: true
+
       - name: Download installation scripts
         uses: actions/download-artifact@v4
         with:
@@ -94,6 +124,7 @@ jobs:
             *.tar.gz
             scripts/Install.sh
             scripts/Uninstall.sh
+            rpm/*.rpm
           )
 
           sha256sum "${files[@]}" > SHA256SUMS
@@ -101,10 +132,12 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          draft: true
           files: |
             dist/*.tar.gz
             dist/scripts/Install.sh
             dist/scripts/Uninstall.sh
+            dist/rpm/*.rpm
             dist/SHA256SUMS
           generate_release_notes: true
 
@@ -158,14 +191,4 @@ jobs:
         with:
           name: installation-scripts
           path: ${{ runner.temp }}/installation-scripts/*.sh
-          if-no-files-found: error
-
-      - name: Upload installation scripts
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: actions/upload-artifact@v4
-        with:
-          name: installation-scripts
-          path: |
-            PowerPanel/Scripts/Installer/Dist/Install.sh
-            PowerPanel/Scripts/Uninstaller/Dist/Uninstall.sh
           if-no-files-found: error

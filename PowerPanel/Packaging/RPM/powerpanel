@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "$#" -ne 2 || "$1" != "credentials" || "$2" != "reset" ]]; then
+    printf '%s\n' "Usage: powerpanel credentials reset" >&2
+    exit 1
+fi
+
+exec /usr/bin/sudo -u powerpanel -- /bin/sh -c '
+    cd /opt/powerpanel
+    exec /opt/powerpanel/PowerPanel "$@"
+' powerpanel-cli "$@"
