@@ -114,6 +114,20 @@ curl -fsSL https://raw.githubusercontent.com/kepler-b/PowerPanel/refs/heads/main
 
 Both commands download and execute the scripts directly from the `main` branch.
 
+## CLI Commands
+
+PowerPanel provides a command-line interface for managing application credentials and checking application information.
+
+| Command | Description |
+|---|---|
+| `powerpanel` | Display available commands. |
+| `powerpanel help` | Display available commands. |
+| `powerpanel --help` | Display available commands. |
+| `powerpanel -h` | Display available commands. |
+| `powerpanel version` | Display application version. |
+| `powerpanel -v` | Display application version. |
+| `powerpanel credentials reset` | Generate and save new login credentials. |
+
 ## Usage
 
 ### Initial Setup
