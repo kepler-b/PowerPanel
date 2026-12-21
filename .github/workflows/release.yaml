@@ -122,10 +122,10 @@ jobs:
 
           # 01 - RPM packages
           mv "dist/rpm/powerpanel-${version}-1.aarch64.rpm" \
-            "dist/rpm/PowerPanel-${version}-01-RPM-aarch64.rpm"
+            "dist/rpm/PowerPanel-${version}-01-aarch64.rpm"
 
           mv "dist/rpm/powerpanel-${version}-1.x86_64.rpm" \
-            "dist/rpm/PowerPanel-${version}-01-RPM-x86_64.rpm"
+            "dist/rpm/PowerPanel-${version}-01-x86_64.rpm"
 
           # 02 - Standalone archives
           for arch in arm64 amd64; do
@@ -148,8 +148,8 @@ jobs:
             dist/*-02-Standalone-*.tar.gz
             dist/scripts/PowerPanel-${version}-03-Install.sh
             dist/scripts/PowerPanel-${version}-03-Uninstall.sh
-            dist/rpm/PowerPanel-${version}-01-RPM-aarch64.rpm
-            dist/rpm/PowerPanel-${version}-01-RPM-x86_64.rpm
+            dist/rpm/PowerPanel-${version}-01-aarch64.rpm
+            dist/rpm/PowerPanel-${version}-01-x86_64.rpm
           )
 
           for file in "${files[@]}"; do
@@ -165,7 +165,7 @@ jobs:
             dist/*-02-Standalone-*.tar.gz
             dist/scripts/PowerPanel-*-03-Install.sh
             dist/scripts/PowerPanel-*-03-Uninstall.sh
-            dist/rpm/PowerPanel-*-01-RPM-*.rpm
+            dist/rpm/PowerPanel-*-01-*.rpm
             dist/PowerPanel-*-04-SHA256SUMS
           generate_release_notes: true
 
