@@ -116,29 +116,57 @@ jobs:
           name: installation-scripts
           path: dist/scripts
 
+      - name: Prepare release assets
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+
+          # Standalone archives
+          for arch in arm64 amd64; do
+            mv "dist/PowerPanel_linux_${arch}_${GITHUB_REF_NAME}.tar.gz" \
+              "dist/PowerPanel-${version}-Standalone-${arch}.tar.gz"
+          done
+
+          # RPM packages
+          mv "dist/rpm/powerpanel-${version}-1.aarch64.rpm" \
+            "dist/rpm/PowerPanel-${version}-aarch64.rpm"
+
+          mv "dist/rpm/powerpanel-${version}-1.x86_64.rpm" \
+            "dist/rpm/PowerPanel-${version}-x86_64.rpm"
+
+          # Installation scripts
+          mv dist/scripts/Install.sh \
+            "dist/scripts/PowerPanel-${version}-Install.sh"
+
+          mv dist/scripts/Uninstall.sh \
+            "dist/scripts/PowerPanel-${version}-Uninstall.sh"
+
       - name: Generate checksums
         run: |
-          cd dist
+          version="${GITHUB_REF_NAME#v}"
 
           files=(
-            *.tar.gz
-            scripts/Install.sh
-            scripts/Uninstall.sh
-            rpm/*.rpm
+            dist/*-Standalone-*.tar.gz
+            dist/scripts/PowerPanel-${version}-Install.sh
+            dist/scripts/PowerPanel-${version}-Uninstall.sh
+            dist/rpm/PowerPanel-${version}-aarch64.rpm
+            dist/rpm/PowerPanel-${version}-x86_64.rpm
           )
 
-          sha256sum "${files[@]}" > SHA256SUMS
+          for file in "${files[@]}"; do
+            sha256sum "$file" | awk -v name="$(basename "$file")" \
+              '{ print $1 "  " name }'
+          done > "dist/PowerPanel-${version}-SHA256SUMS"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           draft: true
           files: |
-            dist/*.tar.gz
-            dist/scripts/Install.sh
-            dist/scripts/Uninstall.sh
-            dist/rpm/*.rpm
-            dist/SHA256SUMS
+            dist/*-Standalone-*.tar.gz
+            dist/scripts/PowerPanel-*-Install.sh
+            dist/scripts/PowerPanel-*-Uninstall.sh
+            dist/rpm/PowerPanel-*.rpm
+            dist/PowerPanel-*-SHA256SUMS
           generate_release_notes: true
 
   scripts:
