@@ -4,6 +4,29 @@
 
 Built with C# and Blazor, it provides a minimal web interface for securely shutting down or restarting a system.
 
+## Table of Contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+    - [Login](#login)
+    - [Power Management](#power-management)
+- [Technology Stack](#technology-stack)
+- [Requirements](#requirements)
+    - [Runtime Environment](#runtime-environment)
+    - [Development Environment](#development-environment)
+- [Tested Platforms](#tested-platforms)
+- [Installation](#installation)
+    - [Install](#install)
+    - [Uninstall](#uninstall)
+- [Usage](#usage)
+    - [Initial Setup](#initial-setup)
+    - [Accessing the Web Interface](#accessing-the-web-interface)
+- [Configuration and Data Storage](#configuration-and-data-storage)
+- [Security](#security)
+- [License](#license)
+
+## Features
+
 ## Features
 
 - **Power management** — shut down or restart the host system.
