@@ -18,6 +18,7 @@ Built with C# and Blazor, it provides a minimal web interface for securely shutt
 - [Installation](#installation)
     - [Install](#install)
     - [Uninstall](#uninstall)
+- [CLI Commands](#cli-commands)
 - [Usage](#usage)
     - [Initial Setup](#initial-setup)
     - [Accessing the Web Interface](#accessing-the-web-interface)
