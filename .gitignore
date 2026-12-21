@@ -13,6 +13,7 @@ artifacts/
 # Publish output
 publish/
 [Pp]ublish/
+/dist/
 
 # Visual Studio
 .vs/

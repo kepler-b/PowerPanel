@@ -6,6 +6,7 @@ using NLog;
 using NLog.Config;
 using NLog.Web;
 using PowerPanel.Components;
+using PowerPanel.Handlers;
 using PowerPanel.Security;
 
 namespace PowerPanel;
@@ -31,7 +32,7 @@ internal sealed class Program
     {
         if (args.Length > 0)
         {
-            HandleCommand(args);
+            CliCommandHandler.Handle(args);
             return;
         }
 
@@ -245,50 +246,5 @@ internal sealed class Program
                 context.Response.Redirect("/login");
             })
             .AllowAnonymous();
-    }
-
-    /// <summary>
-    /// Processes command-line operations.
-    /// Supports credential management commands independently of the web server.
-    /// </summary>
-    /// <param name="args">Command-line arguments.</param>
-    private static void HandleCommand(string[] args)
-    {
-        if (args.Length != 2 || args[0] != "credentials")
-        {
-            Console.WriteLine("Usage:");
-            Console.WriteLine("  PowerPanel credentials reset");
-            return;
-        }
-
-        try
-        {
-            var credentials = new CredentialManager();
-
-            switch (args[1])
-            {
-                case "reset":
-                {
-                    var generated = credentials.Generate();
-
-                    CredentialManager.Save(
-                        generated.Login,
-                        generated.PasswordHash);
-
-                    Console.WriteLine("New credentials generated.");
-                    Console.WriteLine($"Login:    {generated.Login}");
-                    Console.WriteLine($"Password: {generated.Password}");
-                    break;
-                }
-
-                default:
-                    Console.WriteLine("Unknown command.");
-                    break;
-            }
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error: {ex.Message}");
-        }
     }
 }
