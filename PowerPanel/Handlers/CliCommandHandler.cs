@@ -85,8 +85,9 @@ internal static class CliCommandHandler
     private static string GetVersion()
     {
         return Assembly.GetEntryAssembly()?
-            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
-            .InformationalVersion ?? "Unknown";
+            .GetName()
+            .Version?
+            .ToString(3) ?? "Unknown";
     }
 
     /// <summary>
