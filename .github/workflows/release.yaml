@@ -120,53 +120,53 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
 
-          # 01 - RPM packages
-          mv "dist/rpm/powerpanel-${version}-1.aarch64.rpm" \
-            "dist/rpm/PowerPanel-${version}-01-aarch64.rpm"
-
-          mv "dist/rpm/powerpanel-${version}-1.x86_64.rpm" \
-            "dist/rpm/PowerPanel-${version}-01-x86_64.rpm"
-
-          # 02 - Standalone archives
+          # Std - Standalone archives
           for arch in arm64 amd64; do
             mv "dist/PowerPanel_linux_${arch}_${GITHUB_REF_NAME}.tar.gz" \
-              "dist/PowerPanel-${version}-02-Standalone-${arch}.tar.gz"
+              "dist/PowerPanel-${version}-Std-Linux-${arch}.tar.gz"
           done
 
-          # 03 - Installation scripts
+          # Linux - RPM packages
+          mv "dist/rpm/powerpanel-${version}-1.aarch64.rpm" \
+            "dist/rpm/PowerPanel-${version}-Linux-aarch64.rpm"
+
+          mv "dist/rpm/powerpanel-${version}-1.x86_64.rpm" \
+            "dist/rpm/PowerPanel-${version}-Linux-x86_64.rpm"
+
+          # Linux - Installation scripts
           mv dist/scripts/Install.sh \
-            "dist/scripts/PowerPanel-${version}-03-Install.sh"
+            "dist/scripts/PowerPanel-${version}-Linux-Install.sh"
 
           mv dist/scripts/Uninstall.sh \
-            "dist/scripts/PowerPanel-${version}-03-Uninstall.sh"
+            "dist/scripts/PowerPanel-${version}-Linux-Uninstall.sh"
 
       - name: Generate checksums
         run: |
           version="${GITHUB_REF_NAME#v}"
 
           files=(
-            dist/*-02-Standalone-*.tar.gz
-            dist/scripts/PowerPanel-${version}-03-Install.sh
-            dist/scripts/PowerPanel-${version}-03-Uninstall.sh
-            dist/rpm/PowerPanel-${version}-01-aarch64.rpm
-            dist/rpm/PowerPanel-${version}-01-x86_64.rpm
+            dist/*-Std-Linux-*.tar.gz
+            dist/rpm/PowerPanel-${version}-Linux-aarch64.rpm
+            dist/rpm/PowerPanel-${version}-Linux-x86_64.rpm
+            dist/scripts/PowerPanel-${version}-Linux-Install.sh
+            dist/scripts/PowerPanel-${version}-Linux-Uninstall.sh
           )
 
           for file in "${files[@]}"; do
             sha256sum "$file" | awk -v name="$(basename "$file")" \
               '{ print $1 "  " name }'
-          done > "dist/PowerPanel-${version}-04-SHA256SUMS"
+          done > "dist/PowerPanel-${version}-SHA256SUMS"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           draft: true
           files: |
-            dist/*-02-Standalone-*.tar.gz
-            dist/scripts/PowerPanel-*-03-Install.sh
-            dist/scripts/PowerPanel-*-03-Uninstall.sh
-            dist/rpm/PowerPanel-*-01-*.rpm
-            dist/PowerPanel-*-04-SHA256SUMS
+            dist/*-Std-Linux-*.tar.gz
+            dist/rpm/PowerPanel-*-Linux-*.rpm
+            dist/scripts/PowerPanel-*-Linux-Install.sh
+            dist/scripts/PowerPanel-*-Linux-Uninstall.sh
+            dist/PowerPanel-*-SHA256SUMS
           generate_release_notes: true
 
   scripts:
