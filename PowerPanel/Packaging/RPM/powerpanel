@@ -1,10 +1,34 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ "$#" -ne 2 || "$1" != "credentials" || "$2" != "reset" ]]; then
-    printf '%s\n' "Usage: powerpanel credentials reset" >&2
-    exit 1
+if [[ "$#" -eq 0 ]]; then
+    set -- help
 fi
+
+case "$1" in
+    help|--help|-h)
+        if [[ "$#" -ne 1 ]]; then
+            printf '%s\n' "Usage: powerpanel [help|version|credentials reset]" >&2
+            exit 1
+        fi
+        ;;
+    version|-v)
+        if [[ "$#" -ne 1 ]]; then
+            printf '%s\n' "Usage: powerpanel version" >&2
+            exit 1
+        fi
+        ;;
+    credentials)
+        if [[ "$#" -ne 2 || "$2" != "reset" ]]; then
+            printf '%s\n' "Usage: powerpanel credentials reset" >&2
+            exit 1
+        fi
+        ;;
+    *)
+        printf '%s\n' "Usage: powerpanel [help|version|credentials reset]" >&2
+        exit 1
+        ;;
+esac
 
 exec /usr/bin/sudo -u powerpanel -- /bin/sh -c '
     cd /opt/powerpanel
