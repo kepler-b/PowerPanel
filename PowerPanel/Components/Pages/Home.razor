@@ -93,5 +93,18 @@
             </MudButton>
         </form>
         
+        <MudDivider Class="w-100 my-2" />
+
+        <div class="w-100 d-flex justify-center">
+            <MudText Typo="Typo.caption" Style="@($"color:{Colors.Gray.Default};")">
+                @MessageVersion
+            </MudText>
+        </div>
+        
     </MudPaper>
 </MudContainer>
+
+@code {
+    private static string AppVersion => typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "Unknown";
+    private static string MessageVersion => $"v{AppVersion}";
+}
